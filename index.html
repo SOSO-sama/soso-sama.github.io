@@ -1,13 +1,166 @@
+
+<!-- 声明当前文档使用 HTML5 标准 -->
 <!DOCTYPE html>
+
+<!-- HTML 文档的根元素，lang="en" 表示网页主要使用英语 -->
 <html lang="en">
+
+<!-- head 存放网页的配置信息，不属于网页的正文 -->
 <head>
+
+    <!-- 使用 UTF-8 编码，支持中文、日语、英语等字符 -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="witdh=device-width, initial-scale=1.0">
-    <titile>SOSO's World</titile>
+
+    <!-- 让网页宽度适应手机、平板和电脑的屏幕 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 设置浏览器标签页显示的标题 -->
+    <title>SOSO-sama</title>
+
+    <!-- 加载同一目录下的 CSS 样式文件 -->
     <link rel="stylesheet" href="style.css">
+
 </head>
+
+<!-- body 存放网页中实际显示的内容 -->
 <body>
-    <h1>SOSO-sama</h1>
-    <p>SOUND,CODE&PRECEPTION.</p>
-    <p>Composer | Developer | Researcher.</p>
-    
+
+    <!-- header 表示网页的顶部区域 -->
+    <header>
+
+        <!-- nav 表示网页的导航区域 -->
+        <nav>
+
+            <!-- a 表示超链接，点击后跳转到 index.html -->
+            <!-- class 是自定义的分类名称，供 CSS 使用 -->
+            <a class="logo" href="index.html">
+                SOSO-sama
+            </a>
+
+            <!-- div 是通用容器，用来组织多个元素 -->
+            <div class="nav-links">
+
+                <!-- 跳转到网站首页 -->
+                <a href="index.html">Home</a>
+
+                <!-- 跳转到作品页面 -->
+                <a href="works.html">Works</a>
+
+                <!-- 跳转到视频页面 -->
+                <a href="videos.html">Videos</a>
+
+                <!-- 跳转到外部的 GitHub 网站 -->
+                <a href="https://github.com/SOSO-sama">GitHub</a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- main 表示网页的主要内容区域 -->
+    <main>
+
+        <!-- 创建一个用于存放横幅图片的容器 -->
+        <div class="banner">
+
+            <!-- img 用于显示图片 -->
+            <!-- src 指定图片的来源地址 -->
+            <!-- alt 是图片无法显示时的替代文字 -->
+            <img
+                src="https://raw.githubusercontent.com/SOSO-sama/SOSO-sama/main/assets/banner.png"
+                alt="SOSO Banner">
+
+        </div>
+
+
+        <!-- section 表示一个具有独立主题的内容区域 -->
+        <section class="profile">
+
+            <!-- 从 GitHub 获取并显示个人头像 -->
+            <img
+                class="avatar"
+                src="https://github.com/SOSO-sama.png"
+                alt="SOSO-sama">
+
+            <!-- h1 表示网页的一级标题 -->
+            <h1>SOSO-sama</h1>
+
+            <!-- p 表示一个文字段落 -->
+            <!-- &amp; 是 HTML 中 & 符号的标准转义写法 -->
+            <p class="subtitle">
+                Sound, Code &amp; Perception.
+            </p>
+
+            <!-- 显示个人身份介绍 -->
+            <p class="description">
+                Composer / Developer / Researcher
+            </p>
+
+            <!-- 使用相同的 class，使两个段落共享样式 -->
+            <p class="description">
+                Tokyo University of the Arts
+            </p>
+
+        </section>
+
+
+        <!-- 创建用于存放导航卡片的区域 -->
+        <section class="cards">
+
+            <!-- 将整个 GitHub 卡片设置为可点击的链接 -->
+            <a class="card" href="https://github.com/SOSO-sama">
+
+                <!-- h2 表示二级标题 -->
+                <h2>GitHub ↗</h2>
+
+                <!-- 卡片的说明文字 -->
+                <p>Open Source &amp; Development</p>
+
+            </a>
+
+
+            <!-- 创建作品页面的入口卡片 -->
+            <a class="card" href="works.html">
+
+                <!-- 作品卡片的标题 -->
+                <h2>Works ↗</h2>
+
+                <!-- 作品卡片的说明 -->
+                <p>Computer Music &amp; Interactive Art</p>
+
+            </a>
+
+
+            <!-- 创建视频页面的入口卡片 -->
+            <a class="card" href="videos.html">
+
+                <!-- 视频卡片的标题 -->
+                <h2>Videos ↗</h2>
+
+                <!-- 视频卡片的说明 -->
+                <p>Performances &amp; Documentation</p>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- footer 表示网页的底部区域 -->
+    <footer>
+
+        <!-- 显示网站底部的欢迎文字 -->
+        <p>♡ Thanks for visiting my world ♡</p>
+
+        <!-- 显示版权信息 -->
+        <p>© 2026 SOSO-sama</p>
+
+    </footer>
+
+</body>
+
+<!-- HTML 根元素结束 -->
+</html>

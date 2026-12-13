@@ -1,24 +1,400 @@
+
+/* ==============================
+   1. 全局颜色变量
+   ============================== */
+
+/* :root 选中 HTML 文档的根元素 */
+:root {
+
+    /* 定义网页的背景颜色 */
+    --background: #120e19;
+
+    /* 定义卡片等容器的背景颜色 */
+    --surface: #1c1526;
+
+    /* 定义边框颜色 */
+    --border: #493653;
+
+    /* 定义网站的主题强调色 */
+    --primary: #de98da;
+
+    /* 定义主要文字颜色 */
+    --text: #e6dcef;
+
+    /* 定义次要文字颜色 */
+    --secondary: #a99ab8;
+}
+
+
+/* ==============================
+   2. 全局样式
+   ============================== */
+
+/* * 是通配选择器，选中所有 HTML 元素 */
+* {
+
+    /* 让元素的宽高包含内边距和边框 */
+    box-sizing: border-box;
+}
+
+/* 选中 HTML 中的 body 元素 */
 body {
-    background-color: #160f20;
-    color: #de98da;
+
+    /* 清除浏览器默认的外边距 */
+    margin: 0;
+
+    /* 读取之前定义的背景颜色变量 */
+    background-color: var(--background);
+
+    /* 设置默认文字颜色 */
+    color: var(--text);
+
+    /* 使用等宽字体，形成终端风格 */
     font-family: monospace;
-    text-align: center;
-    padding: 100px 20px;
 }
 
-h1 {
-    font-size: 48px;
-}
-
-p {
-    font-size: 18px;
-}
-
+/* 选中所有超链接元素 */
 a {
-    color: #c4a7e7;
+
+    /* 继承父元素的文字颜色 */
+    color: inherit;
+
+    /* 删除超链接默认的下划线 */
     text-decoration: none;
 }
 
-a:hover {
-    color: white;
+
+/* ==============================
+   3. 顶部导航栏
+   ============================== */
+
+/* 选中 header 元素 */
+header {
+
+    /* 在导航栏底部添加一条边框 */
+    border-bottom: 1px solid var(--border);
+}
+
+/* 选中 nav 元素 */
+nav {
+
+    /* 限制导航栏的最大宽度 */
+    max-width: 1100px;
+
+    /* 让导航栏在水平方向居中 */
+    margin: auto;
+
+    /* 上下内边距20px，左右内边距30px */
+    padding: 20px 30px;
+
+    /* 使用 Flexbox 弹性布局 */
+    display: flex;
+
+    /* 将子元素分别放在左右两端 */
+    justify-content: space-between;
+
+    /* 让子元素在垂直方向居中 */
+    align-items: center;
+
+    /* 空间不足时允许子元素换行 */
+    flex-wrap: wrap;
+
+    /* 设置子元素之间的间距 */
+    gap: 20px;
+}
+
+/* .logo 选中 class="logo" 的元素 */
+.logo {
+
+    /* 使用主题颜色 */
+    color: var(--primary);
+
+    /* 设置字体大小 */
+    font-size: 20px;
+
+    /* 设置粗体 */
+    font-weight: bold;
+}
+
+/* 选中导航链接的容器 */
+.nav-links {
+
+    /* 让导航链接水平排列 */
+    display: flex;
+
+    /* 空间不足时允许换行 */
+    flex-wrap: wrap;
+
+    /* 设置链接之间的距离 */
+    gap: 24px;
+}
+
+/* 选中鼠标悬停时的导航链接 */
+.nav-links a:hover {
+
+    /* 鼠标移入时改变文字颜色 */
+    color: var(--primary);
+}
+
+
+/* ==============================
+   4. 网页主要区域
+   ============================== */
+
+main {
+
+    /* 限制主要内容的最大宽度 */
+    max-width: 900px;
+
+    /* 让整个内容区域水平居中 */
+    margin: auto;
+
+    /* 上下没有内边距，左右24px */
+    padding: 0 24px;
+}
+
+
+/* ==============================
+   5. 顶部横幅图片
+   ============================== */
+
+/* 选中横幅图片的外层容器 */
+.banner {
+
+    /* 与顶部导航栏保持30px距离 */
+    margin-top: 30px;
+
+    /* 设置容器的圆角 */
+    border-radius: 12px;
+
+    /* 隐藏超出容器边界的图片部分 */
+    overflow: hidden;
+
+    /* 添加1px宽的实线边框 */
+    border: 1px solid var(--border);
+}
+
+/* 选中 banner 容器内部的 img 元素 */
+.banner img {
+
+    /* 让图片作为块级元素显示 */
+    display: block;
+
+    /* 图片宽度等于父容器宽度 */
+    width: 100%;
+
+    /* 根据原始比例自动计算图片高度 */
+    height: auto;
+}
+
+
+/* ==============================
+   6. 个人介绍区域
+   ============================== */
+
+/* 选中个人介绍容器 */
+.profile {
+
+    /* 使用相对定位，使其参与正常布局 */
+    position: relative;
+
+    /* 让内部文字和行内内容居中 */
+    text-align: center;
+
+    /* 上0px、左右0px、下40px的内边距 */
+    padding: 0 0 40px;
+}
+
+/* 选中个人头像 */
+.avatar {
+
+    /* 设置头像宽度 */
+    width: 150px;
+
+    /* 设置头像高度 */
+    height: 150px;
+
+    /* 向上移动75px，使头像覆盖部分横幅 */
+    margin-top: -75px;
+
+    /* 将正方形头像裁剪成圆形 */
+    border-radius: 50%;
+
+    /* 添加与网页背景相同颜色的边框 */
+    border: 5px solid var(--background);
+
+    /* 保持图片比例，并填满头像区域 */
+    object-fit: cover;
+
+    /* 设置头像的背景颜色 */
+    background: var(--background);
+}
+
+/* 选中所有一级标题 */
+h1 {
+
+    /* 设置标题颜色 */
+    color: var(--primary);
+
+    /* 设置标题字体大小 */
+    font-size: 42px;
+
+    /* 上24px、左右0px、下12px的外边距 */
+    margin: 24px 0 12px;
+}
+
+/* 选中副标题 */
+.subtitle {
+
+    /* 设置副标题字体大小 */
+    font-size: 18px;
+}
+
+/* 选中个人介绍文字 */
+.description {
+
+    /* 使用次要文字颜色 */
+    color: var(--secondary);
+
+    /* 设置介绍文字的大小 */
+    font-size: 14px;
+}
+
+
+/* ==============================
+   7. 导航卡片区域
+   ============================== */
+
+/* 选中存放所有卡片的父容器 */
+.cards {
+
+    /* 使用 Grid 网格布局 */
+    display: grid;
+
+    /* 创建3列，每列占用相同的可用空间 */
+    grid-template-columns: repeat(3, 1fr);
+
+    /* 设置卡片之间的距离 */
+    gap: 20px;
+}
+
+/* 选中每一个导航卡片 */
+.card {
+
+    /* 将链接设置为块级元素 */
+    display: block;
+
+    /* 设置卡片背景颜色 */
+    background: var(--surface);
+
+    /* 添加卡片边框 */
+    border: 1px solid var(--border);
+
+    /* 设置卡片圆角 */
+    border-radius: 8px;
+
+    /* 设置卡片内部四周的间距 */
+    padding: 28px;
+
+    /* 让边框和背景颜色在0.2秒内平滑变化 */
+    transition: border-color 0.2s,
+                background-color 0.2s;
+}
+
+/* 当鼠标悬停在卡片上时 */
+.card:hover {
+
+    /* 将卡片边框变成主题颜色 */
+    border-color: var(--primary);
+
+    /* 改变卡片背景颜色 */
+    background-color: #261b33;
+}
+
+/* 选中卡片内部的二级标题 */
+.card h2 {
+
+    /* 上0px、左右0px、下12px的外边距 */
+    margin: 0 0 12px;
+
+    /* 设置卡片标题颜色 */
+    color: var(--primary);
+
+    /* 设置卡片标题大小 */
+    font-size: 22px;
+}
+
+/* 选中卡片内部的段落 */
+.card p {
+
+    /* 设置说明文字颜色 */
+    color: var(--secondary);
+
+    /* 行高为当前字体大小的1.6倍 */
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   8. 网页底部
+   ============================== */
+
+footer {
+
+    /* 让底部文字居中 */
+    text-align: center;
+
+    /* 设置底部文字颜色 */
+    color: var(--secondary);
+
+    /* 设置底部字体大小 */
+    font-size: 12px;
+
+    /* 上下50px、左右20px的内边距 */
+    padding: 50px 20px;
+}
+
+
+/* ==============================
+   9. 手机屏幕适配
+   ============================== */
+
+/* 当屏幕视口宽度不超过600px时执行 */
+@media (max-width: 600px) {
+
+    .cards {
+
+        /* 将原来的三列卡片变成一列 */
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+
+        /* 将导航栏中的元素水平居中 */
+        justify-content: center;
+    }
+
+    .nav-links {
+
+        /* 缩小导航链接之间的距离 */
+        gap: 16px;
+    }
+
+    h1 {
+
+        /* 缩小一级标题的字体 */
+        font-size: 32px;
+    }
+
+    .avatar {
+
+        /* 缩小头像宽度 */
+        width: 100px;
+
+        /* 缩小头像高度 */
+        height: 100px;
+
+        /* 调整头像向上移动的距离 */
+        margin-top: -50px;
+    }
 }
