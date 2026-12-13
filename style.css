@@ -1,0 +1,24 @@
+body {
+    background-color: #160f20;
+    color: #de98da;
+    font-family: monospace;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+h1 {
+    font-size: 48px;
+}
+
+p {
+    font-size: 18px;
+}
+
+a {
+    color: #c4a7e7;
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
