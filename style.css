@@ -38,19 +38,35 @@
 }
 
 /* 选中 HTML 中的 body 元素 */
+/* 选中网页的整个正文区域 */
 body {
 
     /* 清除浏览器默认的外边距 */
     margin: 0;
 
-    /* 读取之前定义的背景颜色变量 */
-    background-color: var(--background);
-
     /* 设置默认文字颜色 */
     color: var(--text);
 
-    /* 使用等宽字体，形成终端风格 */
+    /* 使用等宽字体 */
     font-family: monospace;
+
+    /* 创建由四种颜色组成的线性渐变 */
+    background: linear-gradient(
+        135deg,     /* 渐变方向 */
+        #100b18,    /* 第一种颜色 */
+        #38204b,    /* 第二种颜色 */
+        #542366,    /* 第三种颜色 */
+        #120e19     /* 第四种颜色 */
+    );
+
+    /* 将背景宽度和高度扩大到400% */
+    background-size: 400% 400%;
+
+    /* 网页最小高度为浏览器视口高度 */
+    min-height: 100vh;
+
+    /* 调用背景动画，每10秒循环一次 */
+    animation: backgroundFlow 10s ease infinite;
 }
 
 /* 选中所有超链接元素 */
@@ -396,5 +412,206 @@ footer {
 
         /* 调整头像向上移动的距离 */
         margin-top: -50px;
+    }
+}
+/* 选中具有 neon 分类的 HTML 元素 */
+.neon {
+
+    /* 设置文字颜色 */
+    color: #de98da;
+
+    /* 设置字体大小 */
+    font-size: 42px;
+
+    /* 设置粗体 */
+    font-weight: bold;
+
+    /* 每4秒执行一次RGB故障动画 */
+    /* steps(1) 让状态直接跳变，而不是平滑过渡 */
+    animation: glitch 4s steps(1) infinite;
+}
+
+
+/* 定义 RGB 故障动画 */
+@keyframes glitch {
+
+    /* 正常状态 */
+    0%, 20%, 40%, 100% {
+
+        /* 不移动文字 */
+        transform: translateX(0);
+
+        /* 保持正常的紫色发光 */
+        text-shadow: 0 0 15px #de98da;
+    }
+
+    /* 第一次故障 */
+    25% {
+
+        /* 将文字向右移动3px */
+        transform: translateX(3px);
+
+        /* 红色阴影向左，蓝色阴影向右 */
+        text-shadow:
+            -4px 0 #ff0055,
+             4px 0 #00ffff;
+    }
+
+    /* 第二次故障 */
+    35% {
+
+        /* 将文字向左移动3px */
+        transform: translateX(-3px);
+
+        /* 反转红色和蓝色阴影的位置 */
+        text-shadow:
+             4px 0 #ff0055,
+            -4px 0 #00ffff;
+    }
+}
+
+/* 尊重用户系统中的减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+
+    /* 关闭故障动画 */
+    .neon {
+        animation: none;
+    }
+}
+/* 定义名为 backgroundFlow 的动画 */
+@keyframes backgroundFlow {
+
+    /* 动画开始 */
+    0% {
+
+        /* 显示背景左侧区域 */
+        background-position: 0% 50%;
+    }
+
+    /* 动画进行到一半 */
+    50% {
+
+        /* 显示背景右侧区域 */
+        background-position: 100% 50%;
+    }
+
+    /* 动画结束 */
+    100% {
+
+        /* 回到背景左侧区域 */
+        background-position: 0% 50%;
+    }
+}
+
+/* 如果用户在系统中开启了减少动态效果 */
+@media (prefers-reduced-motion: reduce) {
+
+    /* 停止背景动画 */
+    body {
+        animation: none;
+    }
+}
+/* 为整个网页建立独立的层叠环境 */
+body {
+
+    /* 让背景层与网页内容处于独立的层叠环境 */
+    isolation: isolate;
+}
+
+
+/* 创建一个额外的流体背景层 */
+body::before {
+
+    /* 创建空的伪元素 */
+    content: "";
+
+    /* 将背景固定在浏览器窗口中 */
+    position: fixed;
+
+    /* 将背景向四周扩大40% */
+    inset: -40%;
+
+    /* 将背景放在网页内容的后方 */
+    z-index: -1;
+
+    /* 防止背景层阻挡鼠标点击 */
+    pointer-events: none;
+
+    /* 叠加三个不同位置的径向渐变 */
+    background:
+
+        /* 紫色光团 */
+        radial-gradient(
+            ellipse at 25% 35%,
+            #913bba,
+            transparent 40%
+        ),
+
+        /* 蓝紫色光团 */
+        radial-gradient(
+            ellipse at 75% 65%,
+            #5227a8,
+            transparent 40%
+        ),
+
+        /* 粉紫色光团 */
+        radial-gradient(
+            ellipse at 65% 20%,
+            #ba397d,
+            transparent 35%
+        );
+
+    /* 对背景进行模糊处理 */
+    filter: blur(45px);
+
+    /* 设置背景层的不透明度 */
+    opacity: 0.65;
+
+    /* 调用流体动画 */
+    animation: fluidFlow 12s ease-in-out infinite alternate;
+}
+
+
+/* 定义流体动画 */
+@keyframes fluidFlow {
+
+    /* 动画开始时 */
+    0% {
+
+        /* 移动、旋转和缩放背景 */
+        transform:
+            translate(-10%, -5%)
+            rotate(0deg)
+            scale(1);
+    }
+
+    /* 动画进行到一半时 */
+    50% {
+
+        /* 改变背景的位置、角度和大小 */
+        transform:
+            translate(10%, 8%)
+            rotate(35deg)
+            scale(1.15);
+    }
+
+    /* 动画结束时 */
+    100% {
+
+        /* 再次改变背景的状态 */
+        transform:
+            translate(-5%, 10%)
+            rotate(-20deg)
+            scale(1.3);
+    }
+}
+
+
+/* 尊重用户系统中的减少动态效果设置 */
+@media (prefers-reduced-motion: reduce) {
+
+    /* 停止流体背景动画 */
+    body::before {
+        animation: none;
     }
 }
