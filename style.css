@@ -524,7 +524,7 @@ main {
     display: grid;
 
     /* 创建两个等宽的列 */
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, 1fr);
 
     /* 卡片之间的间距 */
     gap: 20px;
