@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+
+<!-- HTML 根元素，默认语言为英语 -->
+<html lang="en">
+
+<head>
+
+    <!-- ================================= -->
+    <!-- 01. 网页配置信息 -->
+    <!-- ================================= -->
+
+    <!-- 设置字符编码，支持中文、英语和日语 -->
+    <meta charset="UTF-8">
+
+    <!-- 适配电脑、平板和手机的屏幕宽度 -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- 浏览器标签页标题 -->
+    <title>ABOUT ME</title>
+
+    <!-- 浏览器标签页图标 -->
+    <link rel="icon"
+          href="https://github.com/SOSO-sama.png">
+
+    <!-- 加载同一目录下的 CSS 样式文件 -->
+    <link rel="stylesheet" href="about.css">
+
+</head>
+
+
+<!-- ================================= -->
+<!-- 02. 网页正文开始 -->
+<!-- ================================= -->
+
+<body>
+
+    <!-- ================================= -->
+    <!-- 03. 顶部导航栏 -->
+    <!-- ================================= -->
+
+    <header>
+
+        <!-- 导航栏容器 -->
+        <nav>
+
+            <!-- Logo：点击后返回首页 -->
+            <!-- class 用于匹配 CSS 样式 -->
+            <!-- href 指定跳转目标 -->
+            <a class="logo" href="index.html">
+                SOSO-sama
+            </a>
+
+
+            <!-- 语言切换按钮容器 -->
+            <div class="language-switch">
+
+                <!-- 中文按钮 -->
+                <!-- data-lang 存储对应的语言代码 -->
+                <button type="button" data-lang="zh">
+                    CN
+                </button>
+
+                <!-- 英语按钮 -->
+                <button type="button" data-lang="en">
+                    EN
+                </button>
+
+                <!-- 日语按钮 -->
+                <button type="button" data-lang="ja">
+                    JP
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================================= -->
+    <!-- 04. 网页主要内容 -->
+    <!-- ================================= -->
+
+    <main>
+
+        <!-- ================================= -->
+        <!-- 05. 横幅图片 -->
+        <!-- ================================= -->
+
+        <!-- div 是通用容器 -->
+        <div class="banner">
+
+            <!-- src 指定图片来源 -->
+            <!-- alt 提供图片的替代文字 -->
+            <img
+                src="https://raw.githubusercontent.com/SOSO-sama/SOSO-sama/main/assets/banner.png"
+                alt="SOSO Banner">
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- 06. 个人头像与基本信息 -->
+        <!-- ================================= -->
+
+        <section class="profile">
+
+            <!-- 从 GitHub 加载个人头像 -->
+            <!-- avatar 类控制头像样式 -->
+            <img
+                class="avatar"
+                src="https://github.com/SOSO-sama.png"
+                alt="SOSO-sama">
+
+            <!-- 网页一级标题 -->
+            <!-- neon 类调用 CSS 中的霓虹故障动画 -->
+            <h1 class="neon">
+                SOSO-sama
+            </h1>
+
+            <!-- 个人标语 -->
+            <!-- data-i18n 是未来用于查找翻译文字的标识 -->
+            <p class="subtitle" data-i18n="subtitle">
+                Sound, Code &amp; Perception.
+            </p>
+
+            <!-- 个人身份 -->
+            <p class="description" data-i18n="identity">
+                Composer / Developer / Researcher
+            </p>
+
+            <!-- 所属学校 -->
+            <p class="description" data-i18n="university">
+                Tokyo University of the Arts
+            </p>
+
+        </section>
+        <!-- profile 区域结束 -->
+
+
+        <!-- ================================= -->
+        <!-- 07. 个人简介 Biography -->
+        <!-- ================================= -->
+
+        <section class="biography">
+
+            <!-- 个人简介标题 -->
+            <h2 data-i18n="biography_title">
+                Biography
+            </h2>
+
+            <!-- 第一段：个人身份与所属机构 -->
+            <p data-i18n="bio_1">
+                SOSO-sama is a Chinese composer, researcher,
+                and developer.
+                He is currently a research student at the
+                Goto Laboratory, Tokyo University of the Arts.
+            </p>
+
+            <!-- 第二段：艺术创作方向 -->
+            <p data-i18n="bio_2">
+                His artistic practice focuses on computer music,
+                interactive electronic music, and music theatre,
+                exploring the relationships between sound, light,
+                artificial intelligence, and the human body.
+            </p>
+
+            <!-- 第三段：其他音乐创作经历 -->
+            <p data-i18n="bio_3">
+                He has also composed music for films, video games,
+                and popular music projects.
+            </p>
+
+            <!-- 第四段：当前学术研究 -->
+            <p data-i18n="bio_4">
+                His current research investigates audiovisual
+                interaction and the control of audience attention
+                through the integration of electronic sound,
+                lighting, and performers' physical gestures.
+            </p>
+
+            <!-- 第五段：技术与开发兴趣 -->
+            <p data-i18n="bio_5">
+                Beyond music composition, he is interested in
+                artificial intelligence, game development,
+                creative coding, and open-source software
+                development.
+            </p>
+
+        </section>
+        <!-- biography 区域结束 -->
+
+
+        <!-- ================================= -->
+        <!-- 08. 艺术活动与获奖经历 -->
+        <!-- ================================= -->
+
+        <section class="artistic_activities">
+
+            <!-- 艺术活动区域标题 -->
+            <h2 data-i18n="artistic_activities_title">
+                Artistic Activities
+            </h2>
+
+            <!-- ul 表示无序列表 -->
+            <!-- li 表示列表中的单个项目 -->
+            <ul>
+
+                <!-- 艺术项目经历 -->
+                <li data-i18n="activity_1">
+                    Participated in two artistic projects,
+                    Da Vinci's Robot and Cosmic Protocol,
+                    at the GOTO Lab,
+                    Tokyo University of the Arts.
+                </li>
+
+                <!-- 作曲与编曲一等奖 -->
+                <li data-i18n="activity_2">
+                    First Prize in Composition and Arrangement
+                    for Longxi Xing (《陇西行》)
+                    at the “Lingnan New Voices” Original Music
+                    Competition for Classical Chinese Poetry.
+                </li>
+
+                <!-- 作曲与编曲二等奖 -->
+                <li data-i18n="activity_3">
+                    Second Prize in Composition and Arrangement
+                    for Oude Shi Zhusheng (《偶得示诸生》)
+                    at the same competition.
+                </li>
+
+                <!-- 客家民歌编曲项目 -->
+                <li data-i18n="activity_4">
+                    Arranged Yangzi Miemie (《羊子咩咩》)
+                    for a Hakka folk song project promoting
+                    aesthetic education in schools,
+                    receiving positive feedback.
+                </li>
+
+            </ul>
+            <!-- 无序列表结束 -->
+
+        </section>
+        <!-- artistic_activities 区域结束 -->
+
+<!-- ================================= -->
+<!-- 09. 技术栈 Technologies -->
+<!-- ================================= -->
+
+<section class="technologies">
+
+    <!-- 技术栈区域标题 -->
+    <h2 data-i18n="technologies_title">
+        Technologies
+    </h2>
+
+    <!-- 技术栈总容器 -->
+    <div class="tech-grid">
+
+        <!-- 01. 编程语言 -->
+        <div class="tech-item">
+
+            <h3 data-i18n="tech_programming">
+                Programming Languages
+            </h3>
+
+            <ul>
+                <li>Python</li>
+                <li>C++</li>
+                <li>JavaScript</li>
+            </ul>
+
+        </div>
+
+
+        <!-- 02. 网页开发 -->
+        <div class="tech-item">
+
+            <h3 data-i18n="tech_web">
+                Web Development
+            </h3>
+
+            <ul>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                <li>GitHub Pages</li>
+            </ul>
+
+        </div>
+
+
+        <!-- 03. 计算机音乐与音频技术 -->
+        <div class="tech-item">
+
+            <h3 data-i18n="tech_audio">
+                Computer Music &amp; Audio
+            </h3>
+
+            <ul>
+                <li>Max/MSP</li>
+                <li>RNBO</li>
+                <li>Digital Signal Processing (DSP)</li>
+            </ul>
+
+        </div>
+
+
+        <!-- 04. 视觉与交互系统 -->
+        <div class="tech-item">
+
+            <h3 data-i18n="tech_interaction">
+                Visual &amp; Interactive Systems
+            </h3>
+
+            <ul>
+                <li>TouchDesigner</li>
+                <li>OSC</li>
+                <li>DMX</li>
+            </ul>
+
+        </div>
+
+
+        <!-- 05. 软件开发与数据库 -->
+        <div class="tech-item">
+
+            <h3 data-i18n="tech_software">
+                Software Development &amp; Databases
+            </h3>
+
+            <ul>
+                <li>Textual</li>
+                <li>SQLite</li>
+                <li>stb_image</li>
+            </ul>
+
+        </div>
+
+
+        <!-- 06. 操作系统与终端环境 -->
+        <div class="tech-item">
+
+            <h3 data-i18n="tech_systems">
+                Operating Systems &amp; Shells
+            </h3>
+
+            <ul>
+                <li>Arch Linux</li>
+                <li>macOS</li>
+                <li>Bash</li>
+                <li>Zsh</li>
+                <li>Fish</li>
+            </ul>
+
+        </div>
+
+
+        <!-- 07. 开发工具与版本控制 -->
+        <div class="tech-item">
+
+            <h3 data-i18n="tech_tools">
+                Development Tools
+            </h3>
+
+            <ul>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>VS Code</li>
+                <li>Clang</li>
+            </ul>
+
+        </div>
+
+    </div>
+    <!-- tech-grid 容器结束 -->
+
+</section>
+<!-- technologies 区域结束 -->
+
+    </main>
+    <!-- 网页主要内容结束 -->
+<!-- ================================= -->
+<!-- 10. 网页底部 Footer -->
+<!-- ================================= -->
+
+<footer>
+
+    <!-- 文字介绍 -->
+    <p data-i18n="github_message">
+        You can explore my open-source projects on GitHub.
+    </p>
+
+    <!-- GitHub 超链接 -->
+    <a href="https://github.com/SOSO-sama"
+       target="_blank"
+       rel="noopener noreferrer">
+        GitHub ↗
+    </a>
+
+</footer>
+</body>
+<!-- 网页正文结束 -->
+
+</html>
+<!-- HTML 文档结束 -->

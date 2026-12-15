@@ -1,604 +1,198 @@
 
-/* ==============================
-   1. 全局颜色变量
-   ============================== */
+/* ====================================== */
+/* 01. 全局颜色变量 */
+/* ====================================== */
 
-/* :root 选中 HTML 文档的根元素 */
 :root {
 
-    /* 定义网页的背景颜色 */
+    /* 网页基础背景颜色 */
     --background: #120e19;
 
-    /* 定义卡片等容器的背景颜色 */
-    --surface: #1c1526;
+    /* 半透明卡片颜色 */
+    --surface: rgba(28, 21, 38, 0.65);
 
-    /* 定义边框颜色 */
+    /* 边框颜色 */
     --border: #493653;
 
-    /* 定义网站的主题强调色 */
+    /* 主题颜色 */
     --primary: #de98da;
 
-    /* 定义主要文字颜色 */
+    /* 正文颜色 */
     --text: #e6dcef;
 
-    /* 定义次要文字颜色 */
+    /* 次要文字颜色 */
     --secondary: #a99ab8;
+
+    /* 发光颜色 */
+    --glow: #a855f7;
 }
 
 
-/* ==============================
-   2. 全局样式
-   ============================== */
+/* ====================================== */
+/* 02. 全局基础设置 */
+/* ====================================== */
 
-/* * 是通配选择器，选中所有 HTML 元素 */
 * {
 
-    /* 让元素的宽高包含内边距和边框 */
+    /* 让宽高包含内边距和边框 */
     box-sizing: border-box;
 }
 
-/* 选中 HTML 中的 body 元素 */
-/* 选中网页的整个正文区域 */
 body {
 
-    /* 清除浏览器默认的外边距 */
+    /* 清除浏览器默认外边距 */
     margin: 0;
 
-    /* 设置默认文字颜色 */
-    color: var(--text);
+    /* 最小高度为整个浏览器窗口 */
+    min-height: 100vh;
 
     /* 使用等宽字体 */
     font-family: monospace;
 
-    /* 创建由四种颜色组成的线性渐变 */
+    /* 设置正文颜色 */
+    color: var(--text);
+
+    /* 建立独立的层叠环境 */
+    isolation: isolate;
+
+    /* 使用 Flexbox 垂直排列网页内容 */
+    display: flex;
+
+    /* 设置排列方向为垂直 */
+    flex-direction: column;
+
+    /* 创建暗紫色渐变背景 */
     background: linear-gradient(
-        135deg,     /* 渐变方向 */
-        #100b18,    /* 第一种颜色 */
-        #38204b,    /* 第二种颜色 */
-        #542366,    /* 第三种颜色 */
-        #120e19     /* 第四种颜色 */
+        135deg,
+        #100b18,
+        #38204b,
+        #542366,
+        #120e19
     );
 
-    /* 将背景宽度和高度扩大到400% */
+    /* 放大渐变背景 */
     background-size: 400% 400%;
 
-    /* 网页最小高度为浏览器视口高度 */
-    min-height: 100vh;
-
-    /* 调用背景动画，每10秒循环一次 */
-    animation: backgroundFlow 10s ease infinite;
+    /* 调用背景渐变动画 */
+    animation: backgroundFlow 17s ease infinite;
 }
 
-/* 选中所有超链接元素 */
+
+/* 清除超链接的默认样式 */
 a {
+
+    /* 删除下划线 */
+    text-decoration: none;
 
     /* 继承父元素的文字颜色 */
     color: inherit;
-
-    /* 删除超链接默认的下划线 */
-    text-decoration: none;
 }
 
 
-/* ==============================
-   3. 顶部导航栏
-   ============================== */
+/* 键盘选中链接时显示边框 */
+a:focus-visible {
 
-/* 选中 header 元素 */
-header {
+    outline: 2px solid var(--primary);
 
-    /* 在导航栏底部添加一条边框 */
-    border-bottom: 1px solid var(--border);
-}
-
-/* 选中 nav 元素 */
-nav {
-
-    /* 限制导航栏的最大宽度 */
-    max-width: 1100px;
-
-    /* 让导航栏在水平方向居中 */
-    margin: auto;
-
-    /* 上下内边距20px，左右内边距30px */
-    padding: 20px 30px;
-
-    /* 使用 Flexbox 弹性布局 */
-    display: flex;
-
-    /* 将子元素分别放在左右两端 */
-    justify-content: space-between;
-
-    /* 让子元素在垂直方向居中 */
-    align-items: center;
-
-    /* 空间不足时允许子元素换行 */
-    flex-wrap: wrap;
-
-    /* 设置子元素之间的间距 */
-    gap: 20px;
-}
-
-/* .logo 选中 class="logo" 的元素 */
-.logo {
-
-    /* 使用主题颜色 */
-    color: var(--primary);
-
-    /* 设置字体大小 */
-    font-size: 20px;
-
-    /* 设置粗体 */
-    font-weight: bold;
-}
-
-/* 选中导航链接的容器 */
-.nav-links {
-
-    /* 让导航链接水平排列 */
-    display: flex;
-
-    /* 空间不足时允许换行 */
-    flex-wrap: wrap;
-
-    /* 设置链接之间的距离 */
-    gap: 24px;
-}
-
-/* 选中鼠标悬停时的导航链接 */
-.nav-links a:hover {
-
-    /* 鼠标移入时改变文字颜色 */
-    color: var(--primary);
+    outline-offset: 5px;
 }
 
 
-/* ==============================
-   4. 网页主要区域
-   ============================== */
+/* ====================================== */
+/* 03. 动态渐变背景 */
+/* ====================================== */
 
-main {
-
-    /* 限制主要内容的最大宽度 */
-    max-width: 900px;
-
-    /* 让整个内容区域水平居中 */
-    margin: auto;
-
-    /* 上下没有内边距，左右24px */
-    padding: 0 24px;
-}
-
-
-/* ==============================
-   5. 顶部横幅图片
-   ============================== */
-
-/* 选中横幅图片的外层容器 */
-.banner {
-
-    /* 与顶部导航栏保持30px距离 */
-    margin-top: 30px;
-
-    /* 设置容器的圆角 */
-    border-radius: 12px;
-
-    /* 隐藏超出容器边界的图片部分 */
-    overflow: hidden;
-
-    /* 添加1px宽的实线边框 */
-    border: 1px solid var(--border);
-}
-
-/* 选中 banner 容器内部的 img 元素 */
-.banner img {
-
-    /* 让图片作为块级元素显示 */
-    display: block;
-
-    /* 图片宽度等于父容器宽度 */
-    width: 100%;
-
-    /* 根据原始比例自动计算图片高度 */
-    height: auto;
-}
-
-
-/* ==============================
-   6. 个人介绍区域
-   ============================== */
-
-/* 选中个人介绍容器 */
-.profile {
-
-    /* 使用相对定位，使其参与正常布局 */
-    position: relative;
-
-    /* 让内部文字和行内内容居中 */
-    text-align: center;
-
-    /* 上0px、左右0px、下40px的内边距 */
-    padding: 0 0 40px;
-}
-
-/* 选中个人头像 */
-.avatar {
-
-    /* 设置头像宽度 */
-    width: 150px;
-
-    /* 设置头像高度 */
-    height: 150px;
-
-    /* 向上移动75px，使头像覆盖部分横幅 */
-    margin-top: -75px;
-
-    /* 将正方形头像裁剪成圆形 */
-    border-radius: 50%;
-
-    /* 添加与网页背景相同颜色的边框 */
-    border: 5px solid var(--background);
-
-    /* 保持图片比例，并填满头像区域 */
-    object-fit: cover;
-
-    /* 设置头像的背景颜色 */
-    background: var(--background);
-}
-
-/* 选中所有一级标题 */
-h1 {
-
-    /* 设置标题颜色 */
-    color: var(--primary);
-
-    /* 设置标题字体大小 */
-    font-size: 42px;
-
-    /* 上24px、左右0px、下12px的外边距 */
-    margin: 24px 0 12px;
-}
-
-/* 选中副标题 */
-.subtitle {
-
-    /* 设置副标题字体大小 */
-    font-size: 18px;
-}
-
-/* 选中个人介绍文字 */
-.description {
-
-    /* 使用次要文字颜色 */
-    color: var(--secondary);
-
-    /* 设置介绍文字的大小 */
-    font-size: 14px;
-}
-
-
-/* ==============================
-   7. 导航卡片区域
-   ============================== */
-
-/* 选中存放所有卡片的父容器 */
-.cards {
-
-    /* 使用 Grid 网格布局 */
-    display: grid;
-
-    /* 创建3列，每列占用相同的可用空间 */
-    grid-template-columns: repeat(3, 1fr);
-
-    /* 设置卡片之间的距离 */
-    gap: 20px;
-}
-
-/* 选中每一个导航卡片 */
-.card {
-
-    /* 将链接设置为块级元素 */
-    display: block;
-
-    /* 设置卡片背景颜色 */
-    background: var(--surface);
-
-    /* 添加卡片边框 */
-    border: 1px solid var(--border);
-
-    /* 设置卡片圆角 */
-    border-radius: 8px;
-
-    /* 设置卡片内部四周的间距 */
-    padding: 28px;
-
-    /* 让边框和背景颜色在0.2秒内平滑变化 */
-    transition: border-color 0.2s,
-                background-color 0.2s;
-}
-
-/* 当鼠标悬停在卡片上时 */
-.card:hover {
-
-    /* 将卡片边框变成主题颜色 */
-    border-color: var(--primary);
-
-    /* 改变卡片背景颜色 */
-    background-color: #261b33;
-}
-
-/* 选中卡片内部的二级标题 */
-.card h2 {
-
-    /* 上0px、左右0px、下12px的外边距 */
-    margin: 0 0 12px;
-
-    /* 设置卡片标题颜色 */
-    color: var(--primary);
-
-    /* 设置卡片标题大小 */
-    font-size: 22px;
-}
-
-/* 选中卡片内部的段落 */
-.card p {
-
-    /* 设置说明文字颜色 */
-    color: var(--secondary);
-
-    /* 行高为当前字体大小的1.6倍 */
-    line-height: 1.6;
-}
-
-
-/* ==============================
-   8. 网页底部
-   ============================== */
-
-footer {
-
-    /* 让底部文字居中 */
-    text-align: center;
-
-    /* 设置底部文字颜色 */
-    color: var(--secondary);
-
-    /* 设置底部字体大小 */
-    font-size: 12px;
-
-    /* 上下50px、左右20px的内边距 */
-    padding: 50px 20px;
-}
-
-
-/* ==============================
-   9. 手机屏幕适配
-   ============================== */
-
-/* 当屏幕视口宽度不超过600px时执行 */
-@media (max-width: 600px) {
-
-    .cards {
-
-        /* 将原来的三列卡片变成一列 */
-        grid-template-columns: 1fr;
-    }
-
-    nav {
-
-        /* 将导航栏中的元素水平居中 */
-        justify-content: center;
-    }
-
-    .nav-links {
-
-        /* 缩小导航链接之间的距离 */
-        gap: 16px;
-    }
-
-    h1 {
-
-        /* 缩小一级标题的字体 */
-        font-size: 32px;
-    }
-
-    .avatar {
-
-        /* 缩小头像宽度 */
-        width: 100px;
-
-        /* 缩小头像高度 */
-        height: 100px;
-
-        /* 调整头像向上移动的距离 */
-        margin-top: -50px;
-    }
-}
-/* 选中具有 neon 分类的 HTML 元素 */
-.neon {
-
-    /* 设置文字颜色 */
-    color: #de98da;
-
-    /* 设置字体大小 */
-    font-size: 42px;
-
-    /* 设置粗体 */
-    font-weight: bold;
-
-    /* 每4秒执行一次RGB故障动画 */
-    /* steps(1) 让状态直接跳变，而不是平滑过渡 */
-    animation: glitch 4s steps(1) infinite;
-}
-
-
-/* 定义 RGB 故障动画 */
-@keyframes glitch {
-
-    /* 正常状态 */
-    0%, 20%, 40%, 100% {
-
-        /* 不移动文字 */
-        transform: translateX(0);
-
-        /* 保持正常的紫色发光 */
-        text-shadow: 0 0 15px #de98da;
-    }
-
-    /* 第一次故障 */
-    25% {
-
-        /* 将文字向右移动3px */
-        transform: translateX(3px);
-
-        /* 红色阴影向左，蓝色阴影向右 */
-        text-shadow:
-            -4px 0 #ff0055,
-             4px 0 #00ffff;
-    }
-
-    /* 第二次故障 */
-    35% {
-
-        /* 将文字向左移动3px */
-        transform: translateX(-3px);
-
-        /* 反转红色和蓝色阴影的位置 */
-        text-shadow:
-             4px 0 #ff0055,
-            -4px 0 #00ffff;
-    }
-}
-
-/* 尊重用户系统中的减少动态效果设置 */
-@media (prefers-reduced-motion: reduce) {
-
-    /* 关闭故障动画 */
-    .neon {
-        animation: none;
-    }
-}
-/* 定义名为 backgroundFlow 的动画 */
 @keyframes backgroundFlow {
 
     /* 动画开始 */
     0% {
-
-        /* 显示背景左侧区域 */
         background-position: 0% 50%;
     }
 
-    /* 动画进行到一半 */
+    /* 动画中间 */
     50% {
-
-        /* 显示背景右侧区域 */
         background-position: 100% 50%;
     }
 
     /* 动画结束 */
     100% {
-
-        /* 回到背景左侧区域 */
         background-position: 0% 50%;
     }
 }
 
-/* 如果用户在系统中开启了减少动态效果 */
-@media (prefers-reduced-motion: reduce) {
 
-    /* 停止背景动画 */
-    body {
-        animation: none;
-    }
-}
-/* 为整个网页建立独立的层叠环境 */
-body {
+/* ====================================== */
+/* 04. 星云流动背景 */
+/* ====================================== */
 
-    /* 让背景层与网页内容处于独立的层叠环境 */
-    isolation: isolate;
-}
-
-
-/* 创建一个额外的流体背景层 */
 body::before {
 
     /* 创建空的伪元素 */
     content: "";
 
-    /* 将背景固定在浏览器窗口中 */
+    /* 固定在浏览器窗口 */
     position: fixed;
 
-    /* 将背景向四周扩大40% */
+    /* 向四周扩大40% */
     inset: -40%;
 
-    /* 将背景放在网页内容的后方 */
+    /* 放在网页内容后方 */
     z-index: -1;
 
-    /* 防止背景层阻挡鼠标点击 */
+    /* 防止背景阻挡鼠标点击 */
     pointer-events: none;
 
-    /* 叠加三个不同位置的径向渐变 */
+    /* 创建三个不同颜色的光团 */
     background:
 
-        /* 紫色光团 */
         radial-gradient(
             ellipse at 25% 35%,
             #913bba,
             transparent 40%
         ),
 
-        /* 蓝紫色光团 */
         radial-gradient(
             ellipse at 75% 65%,
             #5227a8,
             transparent 40%
         ),
 
-        /* 粉紫色光团 */
         radial-gradient(
             ellipse at 65% 20%,
             #ba397d,
             transparent 35%
         );
 
-    /* 对背景进行模糊处理 */
+    /* 高斯模糊 */
     filter: blur(45px);
 
-    /* 设置背景层的不透明度 */
-    opacity: 0.65;
+    /* 控制光团的不透明度 */
+    opacity: 0.9;
 
-    /* 调用流体动画 */
-    animation: fluidFlow 12s ease-in-out infinite alternate;
+    /* 调用流动动画 */
+    animation:
+        fluidFlow 17s ease-in-out infinite alternate;
 }
 
 
-/* 定义流体动画 */
+/* 定义星云流动动画 */
 @keyframes fluidFlow {
 
-    /* 动画开始时 */
     0% {
-
-        /* 移动、旋转和缩放背景 */
         transform:
             translate(-10%, -5%)
             rotate(0deg)
             scale(1);
     }
 
-    /* 动画进行到一半时 */
     50% {
-
-        /* 改变背景的位置、角度和大小 */
         transform:
             translate(10%, 8%)
             rotate(35deg)
             scale(1.15);
     }
 
-    /* 动画结束时 */
     100% {
-
-        /* 再次改变背景的状态 */
         transform:
             translate(-5%, 10%)
             rotate(-20deg)
@@ -607,11 +201,581 @@ body::before {
 }
 
 
-/* 尊重用户系统中的减少动态效果设置 */
+/* ====================================== */
+/* 05. 顶部导航栏 */
+/* ====================================== */
+
+header {
+
+    /* 滚动页面时保持在顶部 */
+    position: sticky;
+
+    /* 与浏览器顶部的距离 */
+    top: 0;
+
+    /* 让导航栏显示在其他内容上方 */
+    z-index: 100;
+
+    /* 半透明背景 */
+    background: rgba(18, 14, 25, 0.65);
+
+    /* 模糊导航栏后方的内容 */
+    backdrop-filter: blur(20px);
+
+    /* 兼容部分 Safari 浏览器 */
+    -webkit-backdrop-filter: blur(20px);
+
+    /* 底部边框 */
+    border-bottom: 1px solid var(--border);
+}
+
+
+nav {
+
+    /* 限制导航栏最大宽度 */
+    max-width: 1100px;
+
+    /* 水平居中 */
+    margin: 0 auto;
+
+    /* 设置内边距 */
+    padding: 18px 24px;
+
+    /* 使用 Flexbox 布局 */
+    display: flex;
+
+    /* 垂直居中 */
+    align-items: center;
+
+    /* 将网站名称和导航链接分开 */
+    justify-content: space-between;
+
+    /* 允许空间不足时换行 */
+    flex-wrap: wrap;
+
+    /* 元素之间的间距 */
+    gap: 16px;
+}
+
+
+/* 网站名称 */
+.logo {
+
+    color: var(--primary);
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    /* 添加霓虹发光 */
+    text-shadow: 0 0 12px var(--primary);
+}
+
+
+/* 导航链接容器 */
+.nav-links {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    /* 链接之间的距离 */
+    gap: 24px;
+}
+
+
+/* 单个导航链接 */
+.nav-links a {
+
+    color: var(--secondary);
+
+    font-size: 14px;
+
+    /* 设置颜色和阴影的过渡时间 */
+    transition: color 0.3s, text-shadow 0.3s;
+}
+
+
+/* 鼠标悬浮在导航链接上 */
+.nav-links a:hover {
+
+    color: var(--primary);
+
+    text-shadow: 0 0 10px var(--primary);
+}
+
+
+/* ====================================== */
+/* 06. 网页主要内容 */
+/* ====================================== */
+
+main {
+
+    /* 让主要内容填充剩余空间 */
+    flex: 1;
+
+    /* 宽度占满可用空间 */
+    width: 100%;
+
+    /* 限制最大宽度 */
+    max-width: 900px;
+
+    /* 水平居中 */
+    margin: 0 auto;
+
+    /* 设置左右内边距 */
+    padding: 30px 24px 50px;
+}
+
+
+/* ====================================== */
+/* 07. 横幅图片 */
+/* ====================================== */
+
+.banner {
+
+    /* 设置圆角 */
+    border-radius: 16px;
+
+    /* 隐藏超出圆角的图片部分 */
+    overflow: hidden;
+
+    /* 添加边框 */
+    border: 1px solid var(--border);
+
+    /* 添加外部发光 */
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.15);
+}
+
+
+.banner img {
+
+    /* 设置为块级元素 */
+    display: block;
+
+    /* 图片填满容器宽度 */
+    width: 100%;
+
+    /* 自动保持图片比例 */
+    height: auto;
+}
+
+
+/* ====================================== */
+/* 08. 个人介绍与头像 */
+/* ====================================== */
+
+.profile {
+
+    /* 建立定位基准 */
+    position: relative;
+
+    /* 文字水平居中 */
+    text-align: center;
+
+    /* 设置底部内边距 */
+    padding-bottom: 40px;
+}
+
+
+.avatar {
+
+    /* 设置头像宽高 */
+    width: 150px;
+
+    height: 150px;
+
+    /* 向上移动，与横幅重叠 */
+    margin-top: -75px;
+
+    /* 将头像裁剪为圆形 */
+    border-radius: 50%;
+
+    /* 设置霓虹边框 */
+    border: 4px solid var(--primary);
+
+    /* 保持图片比例 */
+    object-fit: cover;
+
+    /* 设置头像背景 */
+    background: var(--background);
+
+    /* 添加发光效果 */
+    box-shadow:
+        0 0 15px var(--primary),
+        0 0 35px rgba(168, 85, 247, 0.5);
+
+    /* 设置鼠标悬浮过渡 */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+
+/* 鼠标悬浮在头像上 */
+.avatar:hover {
+
+    /* 将头像放大5% */
+    transform: scale(1.05);
+
+    /* 增强发光效果 */
+    box-shadow:
+        0 0 25px var(--primary),
+        0 0 50px var(--glow);
+}
+
+
+/* ====================================== */
+/* 09. Glitch 文字故障动画 */
+/* ====================================== */
+
+.neon {
+
+    /* 标题字体大小 */
+    font-size: 42px;
+
+    /* 设置粗体 */
+    font-weight: bold;
+
+    /* 设置主题颜色 */
+    color: var(--primary);
+
+    /* 设置标题外边距 */
+    margin: 22px 0 12px;
+
+    /* 霓虹文字阴影 */
+    text-shadow:
+        0 0 5px var(--primary),
+        0 0 15px var(--primary),
+        0 0 30px var(--glow);
+
+    /* 调用故障动画 */
+    animation: glitch 4s steps(1) infinite;
+}
+
+
+/* 定义故障动画 */
+@keyframes glitch {
+
+    /* 正常状态 */
+    0%, 20%, 40%, 100% {
+
+        transform: translateX(0);
+
+        text-shadow:
+            0 0 5px var(--primary),
+            0 0 15px var(--primary),
+            0 0 30px var(--glow);
+    }
+
+    /* 向右错位 */
+    25% {
+
+        transform: translateX(3px);
+
+        text-shadow:
+            -4px 0 #ff0055,
+             4px 0 #00ffff;
+    }
+
+    /* 向左错位 */
+    35% {
+
+        transform: translateX(-3px);
+
+        text-shadow:
+             4px 0 #ff0055,
+            -4px 0 #00ffff;
+    }
+}
+
+
+/* 个人标语 */
+.subtitle {
+
+    font-size: 18px;
+
+    color: var(--primary);
+
+    margin: 12px 0 18px;
+
+    letter-spacing: 1px;
+}
+
+
+/* 个人介绍文字 */
+.description {
+
+    color: var(--secondary);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+    margin: 5px 0;
+}
+
+
+/* ====================================== */
+/* 10. 导航卡片布局 */
+/* ====================================== */
+
+.cards {
+
+    /* 使用 Grid 网格布局 */
+    display: grid;
+
+    /* 创建两个等宽的列 */
+    grid-template-columns: repeat(2, 1fr);
+
+    /* 卡片之间的间距 */
+    gap: 20px;
+}
+
+
+/* 单个导航卡片 */
+.card {
+
+    /* 设置定位基准 */
+    position: relative;
+
+    /* 隐藏超出边界的光效 */
+    overflow: hidden;
+
+    /* 设置半透明背景 */
+    background: var(--surface);
+
+    /* 模糊卡片后方的背景 */
+    backdrop-filter: blur(16px);
+
+    -webkit-backdrop-filter: blur(16px);
+
+    /* 设置边框 */
+    border: 1px solid var(--border);
+
+    /* 设置圆角 */
+    border-radius: 16px;
+
+    /* 设置内边距 */
+    padding: 30px;
+
+    /* 设置过渡动画 */
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+/* 卡片内部标题 */
+.card h2 {
+
+    color: var(--primary);
+
+    font-size: 22px;
+
+    margin: 0 0 12px;
+}
+
+
+/* 卡片内部说明文字 */
+.card p {
+
+    color: var(--secondary);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+
+/* 鼠标悬浮在卡片上 */
+.card:hover {
+
+    /* 向上移动6像素 */
+    transform: translateY(-6px);
+
+    /* 改变边框颜色 */
+    border-color: var(--primary);
+
+    /* 增强卡片发光效果 */
+    box-shadow:
+        0 0 20px rgba(222, 152, 218, 0.25),
+        0 0 40px rgba(168, 85, 247, 0.2);
+}
+
+
+/* ====================================== */
+/* 11. 卡片流光效果 */
+/* ====================================== */
+
+.card::before {
+
+    /* 创建伪元素 */
+    content: "";
+
+    /* 使用绝对定位 */
+    position: absolute;
+
+    /* 从卡片顶部开始 */
+    top: 0;
+
+    /* 初始位置在卡片左侧之外 */
+    left: -100%;
+
+    /* 设置流光宽度 */
+    width: 60%;
+
+    /* 高度与卡片一致 */
+    height: 100%;
+
+    /* 创建半透明的白紫色光束 */
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(222, 152, 218, 0.15),
+        transparent
+    );
+
+    /* 让光束倾斜 */
+    transform: skewX(-20deg);
+
+    /* 设置移动时间 */
+    transition: left 0.6s ease;
+
+    /* 不拦截鼠标点击 */
+    pointer-events: none;
+}
+
+
+/* 鼠标悬浮时移动光束 */
+.card:hover::before {
+
+    /* 将光束移动到卡片右侧之外 */
+    left: 150%;
+}
+
+
+/* ====================================== */
+/* 12. 网页底部 */
+/* ====================================== */
+
+footer {
+
+    /* 文字居中 */
+    text-align: center;
+
+    /* 设置内边距 */
+    padding: 24px;
+
+    /* 设置顶部边框 */
+    border-top: 1px solid var(--border);
+
+    /* 半透明背景 */
+    background: rgba(18, 14, 25, 0.4);
+
+    /* 设置文字颜色 */
+    color: var(--secondary);
+
+    /* 设置字体大小 */
+    font-size: 12px;
+}
+
+
+footer p {
+
+    margin: 8px 0;
+}
+
+
+/* ====================================== */
+/* 13. 手机屏幕适配 */
+/* ====================================== */
+
+@media (max-width: 600px) {
+
+    /* 调整导航栏布局 */
+    nav {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+        padding: 16px;
+    }
+
+    /* 调整导航链接 */
+    .nav-links {
+
+        justify-content: center;
+
+        gap: 14px;
+    }
+
+    /* 调整主要内容的内边距 */
+    main {
+
+        padding: 20px 16px 30px;
+    }
+
+    /* 缩小头像 */
+    .avatar {
+
+        width: 100px;
+
+        height: 100px;
+
+        margin-top: -50px;
+    }
+
+    /* 缩小标题 */
+    .neon {
+
+        font-size: 32px;
+    }
+
+    /* 缩小个人标语 */
+    .subtitle {
+
+        font-size: 14px;
+    }
+
+    /* 手机屏幕使用单列卡片 */
+    .cards {
+
+        grid-template-columns: 1fr;
+
+        gap: 14px;
+    }
+
+    /* 缩小卡片内边距 */
+    .card {
+
+        padding: 22px;
+    }
+}
+
+
+/* ====================================== */
+/* 14. 减少动态效果设置 */
+/* ====================================== */
+
 @media (prefers-reduced-motion: reduce) {
 
-    /* 停止流体背景动画 */
-    body::before {
+    /* 停止持续播放的动画 */
+    body,
+    body::before,
+    .neon {
+
         animation: none;
+    }
+
+    /* 停止过渡动画 */
+    .avatar,
+    .card,
+    .card::before,
+    .nav-links a {
+
+        transition: none;
     }
 }
