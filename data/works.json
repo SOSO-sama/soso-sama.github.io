@@ -1,0 +1,22 @@
+[
+    {
+        "id": "kanndachi",
+        "title": "神立",
+        "title_en": "Kanndachi",
+        "instrumentation": "Double Bass & Live Electronics",
+        "date": "2025-06-22",
+        "audio": "assets/audio/kanndachi.mp3",
+        "score": "assets/scores/kanndachi.pdf"
+    },
+
+
+    {
+        "id": "shirasame",
+        "title": "白雨",
+        "title_en": "Shirasame",
+        "instrumentation": "Marimba & Live Electronics",
+        "date": "2025-06-22",
+        "audio": "assets/audio/shirasame.mp3",
+        "score": "assets/scores/shirasame.pdf"
+    }
+]

@@ -779,3 +779,10 @@ footer p {
         transition: none;
     }
 }
+.avatar-hint {
+    font-size: 12px;       /* 文字大小 */
+    color: #a99ab8;       /* 文字颜色 */
+    text-align: center;   /* 文字居中 */
+    margin-top: 8px;      /* 与头像的距离 */
+    margin-bottom: 0;     /* 底部外边距 */
+}
